@@ -201,6 +201,12 @@ Open **`/admin`** to sign in to the admin dashboard. Configure `ADMIN_PASSWORD` 
 (comma-separated if multiple origins are needed). The password is deliberately
 kept on the server rather than embedded in frontend code. The dashboard shows
 registered account and project metadata and requires a separate admin session.
+For a deployed frontend, update `CLIENT_ORIGIN` in the API host's environment
+settings to that frontend's exact origin (for example, `https://your-app.example`),
+then redeploy/restart the API. A trailing slash on the configured URL is accepted.
+The admin dashboard also has a site-wide maintenance switch. Its state is stored
+in PostgreSQL (`server_settings`); while enabled, client routes show the branded
+maintenance screen, while the home page and `/admin` remain available.
 
 <img src="https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.gif" width="100%" height="4px"/>
 

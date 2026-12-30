@@ -31,3 +31,9 @@ export const loginAdmin = (password) =>
 export const logoutAdmin = () => request("/logout", { method: "POST" });
 
 export const getAdminOverview = () => request("/overview");
+
+export const setMaintenanceMode = (enabled) =>
+  request("/maintenance", {
+    method: "PATCH",
+    body: JSON.stringify({ enabled }),
+  });

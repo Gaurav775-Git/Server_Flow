@@ -11,6 +11,7 @@ var indexRouter = require("./routes/index");
 var authRoutes = require("./routes/authRoutes");
 var projectRoutes = require("./routes/projectRoute");
 var adminRoutes = require("./routes/adminRoutes");
+var maintenanceRoutes = require("./routes/maintenanceRoutes");
 
 var app = express();
 
@@ -32,6 +33,7 @@ app.use("/", indexRouter);
 app.use("/api/auth", authRoutes);
 app.use("/api/project", projectRoutes);
 app.use("/api/admin", adminRoutes);
+app.use("/api/maintenance", maintenanceRoutes);
 // app.use("/api/users", userRoutes);
 
 //   FIXED: Test route
