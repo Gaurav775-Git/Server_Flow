@@ -1,4 +1,6 @@
 .admin-page {
+  --admin-accent: #65d8c6;
+  --admin-accent-soft: rgba(101, 216, 198, 0.12);
   min-height: 100vh;
   color: #e1e2eb;
   background:
@@ -9,7 +11,7 @@
   position: sticky;
   top: 0;
   z-index: 20;
-  border-bottom: 1px solid rgba(220, 225, 230, 0.14);
+  border-bottom: 1px solid rgba(101, 216, 198, 0.18);
   background: rgba(9, 11, 14, 0.92);
 }
 
@@ -35,7 +37,7 @@
 }
 
 .admin-interactive:focus-visible {
-  outline: 2px solid rgba(235, 238, 241, 0.72);
+  outline: 2px solid rgba(101, 216, 198, 0.8);
   outline-offset: 3px;
 }
 
@@ -52,8 +54,8 @@
 }
 
 .admin-search:focus-within {
-  border-color: rgba(245, 247, 250, 0.65);
-  box-shadow: 0 0 0 2px rgba(220, 225, 230, 0.08);
+  border-color: rgba(101, 216, 198, 0.65);
+  box-shadow: 0 0 0 2px var(--admin-accent-soft);
 }
 
 .admin-select {
@@ -63,7 +65,7 @@
 }
 
 .admin-select:focus-visible {
-  outline: 2px solid rgba(235, 238, 241, 0.65);
+  outline: 2px solid rgba(101, 216, 198, 0.7);
   outline-offset: 2px;
 }
 
@@ -92,7 +94,17 @@
 }
 
 .admin-table-shell tbody tr:hover {
-  background: rgba(255, 255, 255, 0.035);
+  background: rgba(101, 216, 198, 0.035);
+}
+
+.admin-page [aria-current="page"] > span:first-child {
+  background-color: var(--admin-accent);
+  box-shadow: 0 0 10px rgba(101, 216, 198, 0.5);
+}
+
+.admin-page [aria-current="page"] svg,
+.admin-eyebrow {
+  color: var(--admin-accent);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -50,6 +50,14 @@ const formatDuration = (seconds = 0) => {
   return hours ? `${hours}h ${minutes}m` : `${minutes}m`;
 };
 
+const getStatusTone = (status) => {
+  if (["online", "ready", "active"].includes(status)) return "text-[#65d8a6]";
+  if (["offline", "suspended"].includes(status)) return "text-[#ff8585]";
+  if (["incomplete", "check_failed", "draft"].includes(status)) return "text-[#f3c36c]";
+  if (status === "archived") return "text-[#b8a1ff]";
+  return "text-[#aab4c0]";
+};
+
 const sections = [
   { id: "overview", label: "Overview", icon: LayoutDashboard },
   { id: "users", label: "Users", icon: Users },
@@ -364,7 +372,7 @@ const Admin = () => {
             <div className="flex flex-wrap items-center gap-3">
               <div className="admin-maintenance-control flex items-center gap-3 rounded-lg border px-3 py-2">
                 <span className="text-sm text-[#bcc9ce]">Maintenance</span>
-                <span className="text-xs font-semibold text-[#d3d7db]">
+                <span className={`text-xs font-semibold ${maintenanceEnabled ? "text-[#f3c36c]" : "text-[#d3d7db]"}`}>
                   {maintenanceEnabled ? "ON" : "OFF"}
                 </span>
                 <button
@@ -377,7 +385,7 @@ const Admin = () => {
                   }
                   disabled={confirmationBusy}
                   className={`relative h-6 w-11 shrink-0 rounded-full border border-white/25 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#10151c] disabled:cursor-wait disabled:opacity-60 ${
-                    maintenanceEnabled ? "bg-[#d7dadd]" : "bg-[#34383d]"
+                    maintenanceEnabled ? "bg-[#f3c36c]" : "bg-[#34383d]"
                   }`}
                 >
                   <span
@@ -432,7 +440,7 @@ const Admin = () => {
               <button
                 type="submit"
                 disabled={working}
-                className="admin-interactive w-full rounded-lg border border-white/30 bg-white/[0.08] px-4 py-3 font-semibold text-[#e1e2eb] hover:-translate-y-0.5 hover:bg-white/[0.14] disabled:translate-y-0 disabled:opacity-60"
+                className="admin-interactive w-full rounded-lg border border-[#65d8c6]/30 bg-[#65d8c6]/[0.09] px-4 py-3 font-semibold text-[#cafff5] hover:-translate-y-0.5 hover:bg-[#65d8c6]/[0.16] disabled:translate-y-0 disabled:opacity-60"
               >
                 {working ? "Verifying…" : "Continue"}
               </button>
@@ -473,7 +481,7 @@ const Admin = () => {
               <div className="mt-4 hidden rounded-lg border border-white/15 px-3 py-3 md:block">
                 <p className="text-xs text-[#75818a]">Site status</p>
                 <p className="mt-1 flex items-center gap-2 text-sm font-medium text-[#d3d7db]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#aeb4ba]" />
+                  <span className={`h-1.5 w-1.5 rounded-full ${maintenanceEnabled ? "bg-[#f3c36c]" : "bg-[#65d8a6]"}`} />
                   {maintenanceEnabled ? "Maintenance mode" : "Operational"}
                 </p>
               </div>
@@ -482,7 +490,7 @@ const Admin = () => {
             <div className="min-w-0 flex-1">
               <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
                 <div>
-                  <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#aeb4ba]">Control room</p>
+                  <p className="admin-eyebrow mb-2 text-xs font-semibold uppercase tracking-[0.2em]">Control room</p>
                   <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
                     {sections.find((section) => section.id === activeSection)?.label || "Overview"}
                   </h1>
@@ -584,14 +592,14 @@ const Admin = () => {
                 <>
                   <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
                     {[
-                      { label: "Registered users", value: data.users.length, icon: Users },
-                      { label: "Total projects", value: data.projects.length, icon: FolderKanban },
-                      { label: "Active projects", value: data.projects.filter((project) => project.status === "active").length, icon: Boxes },
-                    ].map(({ label, value, icon: Icon }) => (
+                      { label: "Registered users", value: data.users.length, icon: Users, tone: "text-[#7dd3fc]" },
+                      { label: "Total projects", value: data.projects.length, icon: FolderKanban, tone: "text-[#b8a1ff]" },
+                      { label: "Active projects", value: data.projects.filter((project) => project.status === "active").length, icon: Boxes, tone: "text-[#65d8a6]" },
+                    ].map(({ label, value, icon: Icon, tone }) => (
                       <article key={label} className="admin-glass-panel rounded-xl p-5">
                         <div className="flex items-center justify-between">
                           <span className="text-sm text-[#88939c]">{label}</span>
-                          <span className="flex h-10 w-10 items-center justify-center text-[#c4c9ce]"><Icon size={19} /></span>
+                          <span className={`flex h-10 w-10 items-center justify-center ${tone}`}><Icon size={19} /></span>
                         </div>
                         <p className="mt-4 text-3xl font-semibold">{value}</p>
                       </article>
@@ -856,8 +864,8 @@ const UserRows = ({ user, isActive, isExpanded, onToggleDetails, onStatus }) => 
       <td className="px-5 py-4 text-[#bcc9ce]">{user.project_count}</td>
       <td className="px-5 py-4 text-[#88939c]">{formatDate(user.created_at)}</td>
       <td className="px-5 py-4">
-        <span className="inline-flex items-center gap-2 text-xs text-[#c4c9ce]">
-          <span className={`h-1.5 w-1.5 rounded-full ${isActive ? "bg-[#c4c9ce]" : "bg-[#686f76]"}`} />
+        <span className={`inline-flex items-center gap-2 text-xs ${getStatusTone(isActive ? "active" : "suspended")}`}>
+          <span className={`h-1.5 w-1.5 rounded-full ${isActive ? "bg-[#65d8a6]" : "bg-[#ff8585]"}`} />
           {isActive ? "Active" : "Suspended"}
         </span>
       </td>
@@ -897,7 +905,20 @@ const ProjectRows = ({ project, archived, isExpanded, onToggleDetails, onArchive
         <p className="text-[#d5dbe0]">{project.user_name || "Deleted user"}</p>
         <p className="mt-1 text-xs text-[#75818a]">{project.user_email || "—"}</p>
       </td>
-      <td className="px-5 py-4 text-[#c4c9ce]">{project.status || "unknown"}</td>
+      <td className="px-5 py-4">
+        <span className={`inline-flex items-center gap-2 text-xs ${getStatusTone(project.status)}`}>
+          <span className={`h-1.5 w-1.5 rounded-full ${
+            project.status === "active"
+              ? "bg-[#65d8a6]"
+              : project.status === "draft"
+                ? "bg-[#f3c36c]"
+                : project.status === "archived"
+                  ? "bg-[#b8a1ff]"
+                  : "bg-[#aab4c0]"
+          }`} />
+          {project.status || "unknown"}
+        </span>
+      </td>
       <td className="px-5 py-4 text-xs text-[#88939c]">{formatDate(project.created_at)}</td>
       <td className="px-5 py-4 text-xs text-[#88939c]">{formatDate(project.updated_at)}</td>
       <td className="px-5 py-4">{project.cloudinary_url ? <a href={project.cloudinary_url} target="_blank" rel="noreferrer" className="text-[#d3d7db] hover:text-white hover:underline">ZIP</a> : <span className="text-[#66717a]">—</span>}</td>
@@ -967,7 +988,7 @@ const ActivityList = ({ activity, error }) => {
     <ol className="divide-y divide-white/[0.07]">
       {activity.map((event) => (
         <li key={event.id} className="flex gap-3 py-3 first:pt-0 last:pb-0">
-          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#aeb4ba]" />
+          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#65d8c6]" />
           <div className="min-w-0 flex-1">
             <p className="text-sm text-[#d5dbe0]">{event.summary}</p>
             <p className="mt-1 text-xs text-[#75818a]">{formatDate(event.created_at)}</p>
@@ -1068,7 +1089,7 @@ const statusLabel = (status) => {
 const HealthLine = ({ label, status, icon: Icon }) => (
   <div className="flex items-center justify-between gap-3">
     <span className="flex items-center gap-2 text-sm text-[#c4c9ce]"><Icon size={15} />{label}</span>
-    <span className="flex items-center gap-1.5 text-xs text-[#c4c9ce]">
+    <span className={`flex items-center gap-1.5 text-xs ${getStatusTone(status)}`}>
       {status === "online" || status === "ready" ? <CircleCheck size={14} /> : <CircleAlert size={14} />}
       {statusLabel(status)}
     </span>
@@ -1081,7 +1102,7 @@ const HealthCard = ({ label, status, icon: Icon, detail }) => (
       <p className="text-sm text-[#9ba6af]">{label}</p>
       <Icon size={18} className="text-[#c4c9ce]" />
     </div>
-    <p className="mt-4 flex items-center gap-2 text-base font-medium text-white">
+    <p className={`mt-4 flex items-center gap-2 text-base font-medium ${getStatusTone(status)}`}>
       {status === "online" || status === "ready" ? <CircleCheck size={16} /> : <CircleAlert size={16} />}
       {statusLabel(status)}
     </p>
