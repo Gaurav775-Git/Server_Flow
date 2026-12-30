@@ -194,6 +194,14 @@ npm run dev &
 
 > 💡 **Note:** The frontend and backend run concurrently. Open **`http://localhost:5173`** (or your configured port) to view the app.
 
+### Admin dashboard
+
+Open **`/admin`** to sign in to the admin dashboard. Configure `ADMIN_PASSWORD` and
+`JWT_SECRET` in the server environment; set `CLIENT_ORIGIN` to the client URL
+(comma-separated if multiple origins are needed). The password is deliberately
+kept on the server rather than embedded in frontend code. The dashboard shows
+registered account and project metadata and requires a separate admin session.
+
 <img src="https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.gif" width="100%" height="4px"/>
 
 ## 🔄 Development Workflow

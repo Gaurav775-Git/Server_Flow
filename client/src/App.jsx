@@ -3,6 +3,7 @@ import DashboardPage from "./pages/DashboardPage";
 import "./index.css";
 import Signup from "./pages/Signup";
 import Login from "./pages/Login";
+import Admin from "./pages/Admin";
 
 import { BrowserRouter as Router, Navigate, Routes, Route } from "react-router-dom";
 
@@ -32,6 +33,7 @@ const App = () => {
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
         <Route path="/register" element={<Signup />} />
+        <Route path="/admin" element={<Admin />} />
       </Routes>
     </Router>
   );
