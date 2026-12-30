@@ -207,6 +207,18 @@ then redeploy/restart the API. A trailing slash on the configured URL is accepte
 The admin dashboard also has a site-wide maintenance switch. Its state is stored
 in PostgreSQL (`server_settings`); while enabled, client routes show the branded
 maintenance screen, while the home page and `/admin` remain available.
+The admin console includes account and project filters, sorting, pagination,
+detail views, reversible suspension/archive actions, recent activity, and
+API/database health checks. Account suspension revokes access to protected
+routes; project restore currently returns the project to `active`.
+
+The public `GET /api/health` endpoint checks API liveness only. The admin
+dashboard's System health section separately runs a database query, checks that
+the `users` and `projects` tables are visible, and reports connection-pool
+counts. Configure either `Database_Url`/`DATABASE_URL` or the individual
+`DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, and `DB_NAME` variables; the
+full URL takes precedence. Do not share database URLs or passwords in logs or
+support messages.
 
 <img src="https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.gif" width="100%" height="4px"/>
 

@@ -8,6 +8,7 @@ const {
 } = require("../schema/registerValidationSchema");
 const { loginValidationSchema } = require("../schema/loginValidationSchema");
 const { createTokenAndSetCookie } = require("../utils/jwt");
+const { recordAdminActivitySafely } = require("../utils/adminActivity");
 
 const register = async (req, res) => {
   try {
@@ -42,6 +43,12 @@ const register = async (req, res) => {
       [name, email, hashedPassword],
     );
     const user = result.rows[0];
+    await recordAdminActivitySafely({
+      eventType: "user_registered",
+      summary: `New account registered: ${user.name} (${user.email})`,
+      entityType: "user",
+      entityId: user.id,
+    });
     const { id, email: userEmail, role } = user;
     createTokenAndSetCookie(res, {
       id,
@@ -78,7 +85,7 @@ const login = async (req, res) => {
     const { email, password } = validatedData.data;
 
     const user = await query(
-      "SELECT id ,email , password_hash,role FROM users WHERE email =$1 ",
+      "SELECT id ,email , password_hash,role,is_active FROM users WHERE email =$1 ",
       [email],
     );
 
@@ -91,7 +98,7 @@ const login = async (req, res) => {
     const hashedPassword = user.rows[0].password_hash;
 
     const isPasswordValid = await bcrypt.compare(password, hashedPassword);
-    if (!isPasswordValid) {
+    if (!isPasswordValid || user.rows[0].is_active === false) {
       return res.status(401).json({
         success: false,
         message: "invalid email or password",

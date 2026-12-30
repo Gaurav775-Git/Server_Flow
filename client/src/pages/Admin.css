@@ -1,0 +1,115 @@
+.admin-page {
+  --admin-accent: #65d8c6;
+  --admin-accent-soft: rgba(101, 216, 198, 0.12);
+  min-height: 100vh;
+  color: #e1e2eb;
+  background:
+    linear-gradient(145deg, #0b0d10 0%, #090b0e 52%, #0b0d10 100%);
+}
+
+.admin-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid rgba(101, 216, 198, 0.18);
+  background: rgba(9, 11, 14, 0.92);
+}
+
+.admin-glass-panel {
+  border: 1px solid rgba(220, 225, 230, 0.18);
+  background: transparent;
+  box-shadow: none;
+}
+
+.admin-maintenance-control {
+  border-color: rgba(220, 225, 230, 0.18);
+  background: transparent;
+  box-shadow: none;
+}
+
+.admin-interactive {
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.admin-interactive:focus-visible {
+  outline: 2px solid rgba(101, 216, 198, 0.8);
+  outline-offset: 3px;
+}
+
+.admin-login-card {
+  border-color: rgba(220, 225, 230, 0.18);
+  background: transparent;
+  box-shadow: none;
+}
+
+.admin-search {
+  border-color: rgba(220, 225, 230, 0.18);
+  background: transparent;
+  box-shadow: none;
+}
+
+.admin-search:focus-within {
+  border-color: rgba(101, 216, 198, 0.65);
+  box-shadow: 0 0 0 2px var(--admin-accent-soft);
+}
+
+.admin-select {
+  border-color: rgba(220, 225, 230, 0.18);
+  background-color: transparent;
+  color: #d3d7db;
+}
+
+.admin-select:focus-visible {
+  outline: 2px solid rgba(101, 216, 198, 0.7);
+  outline-offset: 2px;
+}
+
+.admin-select option {
+  background: #101216;
+  color: #e1e2eb;
+}
+
+.admin-table-shell {
+  overflow: hidden;
+  border: 1px solid rgba(220, 225, 230, 0.18);
+  background: transparent;
+  box-shadow: none;
+}
+
+.admin-table-shell thead {
+  background: transparent;
+}
+
+.admin-table-shell tbody {
+  background: transparent;
+}
+
+.admin-table-shell tbody tr {
+  transition: background-color 160ms ease;
+}
+
+.admin-table-shell tbody tr:hover {
+  background: rgba(101, 216, 198, 0.035);
+}
+
+.admin-page [aria-current="page"] > span:first-child {
+  background-color: var(--admin-accent);
+  box-shadow: 0 0 10px rgba(101, 216, 198, 0.5);
+}
+
+.admin-page [aria-current="page"] svg,
+.admin-eyebrow {
+  color: var(--admin-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-interactive,
+  .admin-table-shell tbody tr {
+    transition: none;
+  }
+}

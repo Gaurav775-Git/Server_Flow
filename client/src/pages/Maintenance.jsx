@@ -10,7 +10,7 @@ const Maintenance = () => {
       <div className="pointer-events-none absolute -left-40 -top-40 h-96 w-96 rounded-full bg-[#4cd6fb]/[0.07] blur-3xl" />
       <div className="pointer-events-none absolute -bottom-48 -right-32 h-[28rem] w-[28rem] rounded-full bg-violet-500/[0.06] blur-3xl" />
 
-      <section className="relative w-full max-w-xl rounded-2xl border border-[#26313a] bg-[#10151c]/90 p-8 text-center shadow-2xl shadow-black/40 sm:p-12">
+      <section className="relative w-full max-w-xl p-8 text-center sm:p-12">
         <img
           src={logo}
           alt="ServerFlow"

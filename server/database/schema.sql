@@ -23,3 +23,12 @@ CREATE TABLE IF NOT EXISTS server_settings (
     maintenance_mode BOOLEAN NOT NULL DEFAULT FALSE,
     updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
+
+CREATE TABLE IF NOT EXISTS admin_activity (
+    id BIGSERIAL PRIMARY KEY,
+    event_type VARCHAR(60) NOT NULL,
+    summary TEXT NOT NULL,
+    entity_type VARCHAR(30),
+    entity_id TEXT,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
