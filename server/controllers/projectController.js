@@ -1,4 +1,5 @@
 const { query } = require("../config/db");
+const { recordAdminActivitySafely } = require("../utils/adminActivity");
 
 const createProject = async (req, res) => {
   try {
@@ -17,6 +18,13 @@ const createProject = async (req, res) => {
        RETURNING id, name, description, status, created_at, updated_at`,
       [name, description || null, userId, 'active']
     );
+
+    await recordAdminActivitySafely({
+      eventType: "project_created",
+      summary: `Project created: ${result.rows[0].name}`,
+      entityType: "project",
+      entityId: result.rows[0].id,
+    });
 
     return res.status(201).json({
       success: true,

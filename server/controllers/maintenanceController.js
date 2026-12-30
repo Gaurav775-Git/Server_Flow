@@ -1,4 +1,5 @@
 const { query } = require("../config/db");
+const { recordAdminActivitySafely } = require("../utils/adminActivity");
 
 let settingsReady;
 
@@ -63,6 +64,12 @@ const setMaintenanceStatus = async (req, res) => {
        RETURNING maintenance_mode`,
       [enabled]
     );
+    await recordAdminActivitySafely({
+      eventType: enabled ? "maintenance_enabled" : "maintenance_disabled",
+      summary: `Maintenance mode ${enabled ? "enabled" : "disabled"}`,
+      entityType: "setting",
+      entityId: "maintenance_mode",
+    });
     return res.json({
       success: true,
       enabled: result.rows[0].maintenance_mode,

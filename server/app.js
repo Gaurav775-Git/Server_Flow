@@ -29,6 +29,17 @@ app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, "public")));
 
+app.get("/api/health", (_req, res) => {
+  res.json({
+    success: true,
+    data: {
+      api: "online",
+      checked_at: new Date().toISOString(),
+      uptime_seconds: Math.floor(process.uptime()),
+    },
+  });
+});
+
 app.use("/", indexRouter);
 app.use("/api/auth", authRoutes);
 app.use("/api/project", projectRoutes);
