@@ -9,6 +9,7 @@ import {
   Users,
 } from "lucide-react";
 import { Link } from "react-router-dom";
+import "./Admin.css";
 import logo from "../assets/logo.png";
 import {
   getAdminOverview,
@@ -147,21 +148,21 @@ const Admin = () => {
   };
 
   return (
-    <main className="min-h-screen bg-[#07090d] text-[#e1e2eb]">
-      <header className="border-b border-[#26313a] bg-black/70">
+    <main className="admin-page">
+      <header className="admin-topbar">
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4 px-5 py-4 md:px-8">
           <Link to="/" className="flex items-center gap-3">
             <img src={logo} alt="ServerFlow" className="h-9 w-9 rounded-lg object-cover" />
             <span className="text-lg font-semibold tracking-tight">ServerFlow</span>
-            <span className="rounded-full border border-[#4cd6fb]/30 bg-[#4cd6fb]/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#4cd6fb]">
+            <span className="rounded-full border border-white/20 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#cbd0d5]">
               Admin
             </span>
           </Link>
           {authenticated && (
             <div className="flex flex-wrap items-center gap-3">
-              <div className="flex items-center gap-3 rounded-lg border border-[#30363d] bg-[#10151c] px-3 py-2">
+              <div className="admin-maintenance-control flex items-center gap-3 rounded-lg border px-3 py-2">
                 <span className="text-sm text-[#bcc9ce]">Maintenance</span>
-                <span className={`text-xs font-semibold ${maintenanceEnabled ? "text-amber-300" : "text-emerald-300"}`}>
+                <span className="text-xs font-semibold text-[#d3d7db]">
                   {maintenanceEnabled ? "ON" : "OFF"}
                 </span>
                 <button
@@ -171,12 +172,14 @@ const Admin = () => {
                   aria-label={`Turn maintenance mode ${maintenanceEnabled ? "off" : "on"}`}
                   onClick={handleMaintenanceToggle}
                   disabled={maintenanceUpdating}
-                  className={`relative h-6 w-11 shrink-0 rounded-full transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4cd6fb] focus-visible:ring-offset-2 focus-visible:ring-offset-[#10151c] disabled:cursor-wait disabled:opacity-60 ${
-                    maintenanceEnabled ? "bg-amber-400" : "bg-[#38434c]"
+                  className={`relative h-6 w-11 shrink-0 rounded-full border border-white/25 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#10151c] disabled:cursor-wait disabled:opacity-60 ${
+                    maintenanceEnabled ? "bg-[#d7dadd]" : "bg-[#34383d]"
                   }`}
                 >
                   <span
-                    className={`absolute left-1 top-1 h-4 w-4 rounded-full bg-white shadow-sm transition-transform duration-200 ${
+                    className={`absolute left-1 top-1 h-4 w-4 rounded-full transition-transform duration-200 ${
+                      maintenanceEnabled ? "bg-[#111316]" : "bg-[#d7dadd]"
+                    } ${
                       maintenanceEnabled ? "translate-x-5" : "translate-x-0"
                     }`}
                   />
@@ -186,7 +189,7 @@ const Admin = () => {
                 type="button"
                 onClick={handleLogout}
                 disabled={working}
-                className="flex items-center gap-2 rounded-lg border border-[#30363d] px-3 py-2 text-sm text-[#bcc9ce] transition hover:border-[#4cd6fb]/50 hover:text-white disabled:opacity-50"
+                className="admin-interactive flex items-center gap-2 rounded-lg border border-white/10 bg-transparent px-3 py-2 text-sm text-[#bcc9ce] hover:border-white/30 hover:bg-white/[0.035] hover:text-white disabled:opacity-50"
               >
                 <LogOut size={16} /> Sign out
               </button>
@@ -199,8 +202,8 @@ const Admin = () => {
         {loading ? (
           <div className="py-24 text-center text-sm text-[#88939c]">Checking admin session…</div>
         ) : !authenticated ? (
-          <div className="mx-auto mt-12 max-w-md rounded-2xl border border-[#26313a] bg-[#10151c] p-8 shadow-2xl shadow-black/30">
-            <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-[#4cd6fb]/10 text-[#4cd6fb]">
+          <div className="admin-login-card mx-auto mt-12 max-w-md rounded-2xl border p-8 sm:p-9">
+            <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-xl border border-white/15 text-[#d3d7db]">
               <ShieldCheck size={24} />
             </div>
             <h1 className="text-2xl font-semibold">Admin access</h1>
@@ -218,14 +221,14 @@ const Admin = () => {
                 required
                 value={password}
                 onChange={(event) => setPassword(event.target.value)}
-                className="w-full rounded-lg border border-[#30363d] bg-[#080b10] px-4 py-3 text-white outline-none transition focus:border-[#4cd6fb]"
+                className="admin-interactive w-full rounded-lg border border-white/15 bg-transparent px-4 py-3 text-white outline-none placeholder:text-white/30 focus:border-white/60 focus:ring-4 focus:ring-white/[0.06]"
                 placeholder="Admin password"
               />
               {error && <p role="alert" className="text-sm text-red-400">{error}</p>}
               <button
                 type="submit"
                 disabled={working}
-                className="w-full rounded-lg bg-[#4cd6fb] px-4 py-3 font-semibold text-[#003642] transition hover:brightness-110 disabled:opacity-60"
+                className="admin-interactive w-full rounded-lg border border-white/30 bg-white/[0.08] px-4 py-3 font-semibold text-[#e1e2eb] hover:-translate-y-0.5 hover:bg-white/[0.14] disabled:translate-y-0 disabled:opacity-60"
               >
                 {working ? "Verifying…" : "Continue"}
               </button>
@@ -233,7 +236,7 @@ const Admin = () => {
           </div>
         ) : (
           <div className="flex flex-col gap-6 md:flex-row">
-            <aside className="h-fit w-full shrink-0 rounded-xl border border-[#26313a] bg-[#10151c] p-3 md:sticky md:top-6 md:w-60">
+            <aside className="admin-glass-panel h-fit w-full shrink-0 rounded-xl p-3 md:sticky md:top-24 md:w-60">
               <p className="px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#75818a]">
                 Control panel
               </p>
@@ -247,12 +250,18 @@ const Admin = () => {
                       setSearch("");
                     }}
                     aria-current={activeSection === id ? "page" : undefined}
-                    className={`flex min-w-fit items-center gap-3 rounded-lg border-l-2 px-3 py-2.5 text-left text-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#4cd6fb] ${
+                    className={`admin-interactive flex min-w-fit items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/60 ${
                       activeSection === id
-                        ? "border-[#4cd6fb] bg-[#4cd6fb]/10 font-medium text-[#4cd6fb]"
-                        : "border-transparent text-[#9ba6af] hover:bg-white/[0.04] hover:text-white"
+                        ? "bg-transparent font-medium text-white"
+                        : "text-[#9ba6af] hover:bg-white/[0.04] hover:text-white"
                     }`}
                   >
+                    <span
+                      aria-hidden="true"
+                      className={`h-1.5 w-1.5 shrink-0 rounded-full ${
+                        activeSection === id ? "bg-white" : "bg-transparent"
+                      }`}
+                    />
                     <Icon size={17} />
                     <span className="flex-1">{label}</span>
                     {id === "users" && <span className="text-xs text-[#75818a]">{data.users.length}</span>}
@@ -260,10 +269,10 @@ const Admin = () => {
                   </button>
                 ))}
               </nav>
-              <div className="mt-4 hidden rounded-lg border border-[#26313a] px-3 py-3 md:block">
+              <div className="mt-4 hidden rounded-lg border border-white/15 px-3 py-3 md:block">
                 <p className="text-xs text-[#75818a]">Site status</p>
-                <p className={`mt-1 flex items-center gap-2 text-sm font-medium ${maintenanceEnabled ? "text-amber-300" : "text-emerald-300"}`}>
-                  <span className={`h-1.5 w-1.5 rounded-full ${maintenanceEnabled ? "bg-amber-300" : "bg-emerald-300"}`} />
+                <p className="mt-1 flex items-center gap-2 text-sm font-medium text-[#d3d7db]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#aeb4ba]" />
                   {maintenanceEnabled ? "Maintenance mode" : "Operational"}
                 </p>
               </div>
@@ -272,7 +281,7 @@ const Admin = () => {
             <div className="min-w-0 flex-1">
               <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
                 <div>
-                  <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#4cd6fb]">Control room</p>
+                  <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#aeb4ba]">Control room</p>
                   <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
                     {activeSection === "overview" ? "Platform overview" : activeSection === "users" ? "Users" : "Projects"}
                   </h1>
@@ -285,13 +294,13 @@ const Admin = () => {
                   </p>
                 </div>
                 {activeSection !== "overview" && (
-                  <label className="flex w-full items-center gap-2 rounded-lg border border-[#30363d] bg-[#10151c] px-3 py-2.5 md:max-w-sm">
+                  <label className="admin-search flex w-full items-center gap-2 rounded-lg border px-3 py-2.5 md:max-w-sm">
                     <Search size={17} className="shrink-0 text-[#75818a]" />
                     <input
                       value={search}
                       onChange={(event) => setSearch(event.target.value)}
                       placeholder={activeSection === "users" ? "Search users" : "Search projects"}
-                      className="w-full bg-transparent text-sm outline-none placeholder:text-[#66717a]"
+                      className="w-full bg-transparent text-sm outline-none placeholder:text-[#84919b]"
                       aria-label={activeSection === "users" ? "Search users" : "Search projects"}
                     />
                   </label>
@@ -303,14 +312,14 @@ const Admin = () => {
               {activeSection === "overview" && (
                 <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
                   {[
-                    { label: "Registered users", value: data.users.length, icon: Users, tone: "text-[#4cd6fb] bg-[#4cd6fb]/10" },
-                    { label: "Total projects", value: data.projects.length, icon: FolderKanban, tone: "text-violet-300 bg-violet-400/10" },
-                    { label: "Active projects", value: data.projects.filter((project) => project.status === "active").length, icon: Boxes, tone: "text-emerald-300 bg-emerald-400/10" },
-                  ].map(({ label, value, icon: Icon, tone }) => (
-                    <article key={label} className="rounded-xl border border-[#26313a] bg-[#10151c] p-5">
+                    { label: "Registered users", value: data.users.length, icon: Users },
+                    { label: "Total projects", value: data.projects.length, icon: FolderKanban },
+                    { label: "Active projects", value: data.projects.filter((project) => project.status === "active").length, icon: Boxes },
+                  ].map(({ label, value, icon: Icon }) => (
+                    <article key={label} className="admin-glass-panel rounded-xl p-5">
                       <div className="flex items-center justify-between">
                         <span className="text-sm text-[#88939c]">{label}</span>
-                        <span className={`flex h-10 w-10 items-center justify-center rounded-lg ${tone}`}><Icon size={19} /></span>
+                        <span className="flex h-10 w-10 items-center justify-center text-[#c4c9ce]"><Icon size={19} /></span>
                       </div>
                       <p className="mt-4 text-3xl font-semibold">{value}</p>
                     </article>
@@ -319,14 +328,14 @@ const Admin = () => {
               )}
 
               {activeSection === "users" && (
-                <div className="mt-8 overflow-x-auto rounded-xl border border-[#26313a]">
+                <div className="admin-table-shell mt-8 overflow-x-auto rounded-xl">
                   <table className="w-full min-w-[680px] text-left text-sm">
-                    <thead className="bg-[#10151c] text-xs uppercase tracking-wider text-[#75818a]">
+                    <thead className="text-xs uppercase tracking-wider text-[#9ba8b2]">
                       <tr><th className="px-5 py-3">Account</th><th className="px-5 py-3">Role</th><th className="px-5 py-3">Projects</th><th className="px-5 py-3">Joined</th></tr>
                     </thead>
-                    <tbody className="divide-y divide-[#202a32] bg-[#0c1015]">
+                    <tbody className="divide-y divide-white/[0.07]">
                       {filteredUsers.map((user) => (
-                        <tr key={user.id} className="hover:bg-white/[0.02]">
+                        <tr key={user.id}>
                           <td className="px-5 py-4"><p className="font-medium text-white">{user.name}</p><p className="mt-1 text-xs text-[#75818a]">{user.email}</p></td>
                           <td className="px-5 py-4"><span className="rounded-full border border-[#30363d] px-2.5 py-1 text-xs text-[#b8c2ca]">{user.role || "user"}</span></td>
                           <td className="px-5 py-4 text-[#bcc9ce]">{user.project_count}</td>
@@ -340,20 +349,20 @@ const Admin = () => {
               )}
 
               {activeSection === "projects" && (
-                <div className="mt-8 overflow-x-auto rounded-xl border border-[#26313a]">
+                <div className="admin-table-shell mt-8 overflow-x-auto rounded-xl">
                   <table className="w-full min-w-[860px] text-left text-sm">
-                    <thead className="bg-[#10151c] text-xs uppercase tracking-wider text-[#75818a]">
+                    <thead className="text-xs uppercase tracking-wider text-[#9ba8b2]">
                       <tr><th className="px-5 py-3">Project</th><th className="px-5 py-3">Owner</th><th className="px-5 py-3">Status</th><th className="px-5 py-3">Created</th><th className="px-5 py-3">Updated</th><th className="px-5 py-3">Build</th></tr>
                     </thead>
-                    <tbody className="divide-y divide-[#202a32] bg-[#0c1015]">
+                    <tbody className="divide-y divide-white/[0.07]">
                       {filteredProjects.map((project) => (
-                        <tr key={project.id} className="hover:bg-white/[0.02]">
+                        <tr key={project.id}>
                           <td className="max-w-[260px] px-5 py-4"><p className="truncate font-medium text-white">{project.name}</p>{project.description && <p className="mt-1 truncate text-xs text-[#75818a]">{project.description}</p>}</td>
                           <td className="px-5 py-4"><p className="text-[#d5dbe0]">{project.user_name || "Deleted user"}</p><p className="mt-1 text-xs text-[#75818a]">{project.user_email || "—"}</p></td>
                           <td className="px-5 py-4"><span className="rounded-full border border-[#30363d] px-2.5 py-1 text-xs text-[#b8c2ca]">{project.status || "unknown"}</span></td>
                           <td className="px-5 py-4 text-xs text-[#88939c]">{formatDate(project.created_at)}</td>
                           <td className="px-5 py-4 text-xs text-[#88939c]">{formatDate(project.updated_at)}</td>
-                          <td className="px-5 py-4">{project.cloudinary_url ? <a href={project.cloudinary_url} target="_blank" rel="noreferrer" className="text-[#4cd6fb] hover:underline">ZIP</a> : <span className="text-[#66717a]">—</span>}</td>
+                          <td className="px-5 py-4">{project.cloudinary_url ? <a href={project.cloudinary_url} target="_blank" rel="noreferrer" className="text-[#d3d7db] hover:text-white hover:underline">ZIP</a> : <span className="text-[#66717a]">—</span>}</td>
                         </tr>
                       ))}
                       {!filteredProjects.length && <tr><td colSpan="6" className="px-5 py-10 text-center text-[#75818a]">No matching projects.</td></tr>}
