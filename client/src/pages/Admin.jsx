@@ -8,6 +8,7 @@ import {
   ShieldCheck,
   Users,
 } from "lucide-react";
+import { Link } from "react-router-dom";
 import logo from "../assets/logo.png";
 import {
   getAdminOverview,
@@ -149,13 +150,13 @@ const Admin = () => {
     <main className="min-h-screen bg-[#07090d] text-[#e1e2eb]">
       <header className="border-b border-[#26313a] bg-black/70">
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4 px-5 py-4 md:px-8">
-          <a href="/" className="flex items-center gap-3">
+          <Link to="/" className="flex items-center gap-3">
             <img src={logo} alt="ServerFlow" className="h-9 w-9 rounded-lg object-cover" />
             <span className="text-lg font-semibold tracking-tight">ServerFlow</span>
             <span className="rounded-full border border-[#4cd6fb]/30 bg-[#4cd6fb]/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#4cd6fb]">
               Admin
             </span>
-          </a>
+          </Link>
           {authenticated && (
             <div className="flex flex-wrap items-center gap-3">
               <div className="flex items-center gap-3 rounded-lg border border-[#30363d] bg-[#10151c] px-3 py-2">
@@ -167,16 +168,16 @@ const Admin = () => {
                   type="button"
                   role="switch"
                   aria-checked={maintenanceEnabled}
-                  aria-label="Toggle maintenance mode"
+                  aria-label={`Turn maintenance mode ${maintenanceEnabled ? "off" : "on"}`}
                   onClick={handleMaintenanceToggle}
                   disabled={maintenanceUpdating}
-                  className={`relative h-6 w-11 rounded-full transition disabled:cursor-wait disabled:opacity-60 ${
+                  className={`relative h-6 w-11 shrink-0 rounded-full transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4cd6fb] focus-visible:ring-offset-2 focus-visible:ring-offset-[#10151c] disabled:cursor-wait disabled:opacity-60 ${
                     maintenanceEnabled ? "bg-amber-400" : "bg-[#38434c]"
                   }`}
                 >
                   <span
-                    className={`absolute top-1 h-4 w-4 rounded-full bg-white transition-transform ${
-                      maintenanceEnabled ? "translate-x-6" : "translate-x-1"
+                    className={`absolute left-1 top-1 h-4 w-4 rounded-full bg-white shadow-sm transition-transform duration-200 ${
+                      maintenanceEnabled ? "translate-x-5" : "translate-x-0"
                     }`}
                   />
                 </button>
@@ -231,12 +232,12 @@ const Admin = () => {
             </form>
           </div>
         ) : (
-          <div className="flex flex-col gap-6 lg:flex-row">
-            <aside className="h-fit w-full shrink-0 rounded-xl border border-[#26313a] bg-[#10151c] p-3 lg:sticky lg:top-6 lg:w-60">
+          <div className="flex flex-col gap-6 md:flex-row">
+            <aside className="h-fit w-full shrink-0 rounded-xl border border-[#26313a] bg-[#10151c] p-3 md:sticky md:top-6 md:w-60">
               <p className="px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#75818a]">
                 Control panel
               </p>
-              <nav className="flex gap-2 overflow-x-auto lg:flex-col">
+              <nav className="flex gap-2 overflow-x-auto md:flex-col">
                 {sections.map(({ id, label, icon: Icon }) => (
                   <button
                     key={id}
@@ -246,10 +247,10 @@ const Admin = () => {
                       setSearch("");
                     }}
                     aria-current={activeSection === id ? "page" : undefined}
-                    className={`flex min-w-fit items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm transition ${
+                    className={`flex min-w-fit items-center gap-3 rounded-lg border-l-2 px-3 py-2.5 text-left text-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#4cd6fb] ${
                       activeSection === id
-                        ? "bg-[#4cd6fb]/10 font-medium text-[#4cd6fb]"
-                        : "text-[#9ba6af] hover:bg-white/[0.04] hover:text-white"
+                        ? "border-[#4cd6fb] bg-[#4cd6fb]/10 font-medium text-[#4cd6fb]"
+                        : "border-transparent text-[#9ba6af] hover:bg-white/[0.04] hover:text-white"
                     }`}
                   >
                     <Icon size={17} />
@@ -259,9 +260,10 @@ const Admin = () => {
                   </button>
                 ))}
               </nav>
-              <div className="mt-4 hidden rounded-lg border border-[#26313a] px-3 py-3 lg:block">
+              <div className="mt-4 hidden rounded-lg border border-[#26313a] px-3 py-3 md:block">
                 <p className="text-xs text-[#75818a]">Site status</p>
-                <p className={`mt-1 text-sm font-medium ${maintenanceEnabled ? "text-amber-300" : "text-emerald-300"}`}>
+                <p className={`mt-1 flex items-center gap-2 text-sm font-medium ${maintenanceEnabled ? "text-amber-300" : "text-emerald-300"}`}>
+                  <span className={`h-1.5 w-1.5 rounded-full ${maintenanceEnabled ? "bg-amber-300" : "bg-emerald-300"}`} />
                   {maintenanceEnabled ? "Maintenance mode" : "Operational"}
                 </p>
               </div>
