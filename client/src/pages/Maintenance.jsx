@@ -1,5 +1,4 @@
 import { useNavigate } from "react-router-dom";
-import { Clock3 } from "lucide-react";
 import logo from "../assets/logo.png";
 
 const Maintenance = () => {
@@ -8,7 +7,7 @@ const Maintenance = () => {
   return (
     <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#07090d] px-5 text-[#e1e2eb]">
       <div className="pointer-events-none absolute -left-40 -top-40 h-96 w-96 rounded-full bg-[#4cd6fb]/[0.07] blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-48 -right-32 h-[28rem] w-[28rem] rounded-full bg-violet-500/[0.06] blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-48 -right-32 h-[28rem] w-[28rem] rounded-full bg-white/[0.06] blur-3xl" />
 
       <section className="relative w-full max-w-xl p-8 text-center sm:p-12">
         <img
@@ -16,10 +15,7 @@ const Maintenance = () => {
           alt="ServerFlow"
           className="mx-auto h-16 w-16 rounded-2xl object-cover"
         />
-        <div className="mx-auto mt-8 flex h-14 w-14 items-center justify-center rounded-full border border-[#4cd6fb]/25 bg-[#4cd6fb]/10 text-[#4cd6fb]">
-          <Clock3 size={25} />
-        </div>
-        <p className="mt-6 text-xs font-semibold uppercase tracking-[0.24em] text-[#4cd6fb]">
+        <p className="mt-8 text-xs font-semibold uppercase tracking-[0.24em] text-[#4cd6fb]">
           We’ll be back soon
         </p>
         <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
